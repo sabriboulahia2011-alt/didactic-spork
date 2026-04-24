@@ -1,0 +1,115 @@
+{
+  "name": "thaura-ai-vsix",
+  "displayName": "Thaura AI",
+  "description": "Thaura AI MCP Server manager for VS Code — configure, start, stop and monitor the Thaura AI MCP server and Go backend directly from the editor.",
+  "version": "1.0.0",
+  "publisher": "thaura-ai",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Other"],
+  "keywords": ["thaura", "ai", "mcp", "llm", "model context protocol"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thaura-ai/mcp-thaura-ai"
+  },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "thaura.start",
+        "title": "Thaura AI: Start MCP Server"
+      },
+      {
+        "command": "thaura.stop",
+        "title": "Thaura AI: Stop MCP Server"
+      },
+      {
+        "command": "thaura.restart",
+        "title": "Thaura AI: Restart MCP Server"
+      },
+      {
+        "command": "thaura.configure",
+        "title": "Thaura AI: Configure"
+      },
+      {
+        "command": "thaura.openAdapter",
+        "title": "Thaura AI: Open HTTP Adapter in Browser"
+      },
+      {
+        "command": "thaura.copyMcpConfig",
+        "title": "Thaura AI: Copy MCP Client Config (Claude / Roo)"
+      }
+    ],
+    "configuration": {
+      "title": "Thaura AI",
+      "properties": {
+        "thaura.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Your Thaura AI API key. Get one at [thaura.ai](https://thaura.ai).",
+          "order": 1
+        },
+        "thaura.mcpSharedSecret": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Shared secret between the MCP TypeScript server and the Go backend (`MCP_SHARED_SECRET`).",
+          "order": 2
+        },
+        "thaura.mcpServerPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Absolute path to the built MCP server entry point (`build/index.js`). Leave empty to auto-detect from the sibling `mcp-thaura-ai` folder.",
+          "order": 3
+        },
+        "thaura.goSourceDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Absolute path to the Go source directory containing `main.go`. Leave empty to auto-detect from the sibling `mcp-thaura-ai/go` folder.",
+          "order": 4
+        },
+        "thaura.goBackendPort": {
+          "type": "number",
+          "default": 3000,
+          "description": "Port the Go backend listens on.",
+          "order": 5
+        },
+        "thaura.adapterPort": {
+          "type": "number",
+          "default": 3100,
+          "description": "Port the HTTP adapter (REST + SSE) listens on.",
+          "order": 6
+        },
+        "thaura.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start the MCP server and Go backend when VS Code opens.",
+          "order": 7
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        { "command": "thaura.start" },
+        { "command": "thaura.stop" },
+        { "command": "thaura.restart" },
+        { "command": "thaura.configure" },
+        { "command": "thaura.openAdapter" },
+        { "command": "thaura.copyMcpConfig" }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "watch": "node node_modules/typescript/bin/tsc -p tsconfig.json --watch",
+    "package": "node node_modules/@vscode/vsce/bin/vsce package",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}

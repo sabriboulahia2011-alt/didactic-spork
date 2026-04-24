@@ -1,0 +1,9 @@
+node_modules
+build
+go/thaura-backend.exe
+go/thaura-backend
+.env
+.env.*
+!.env.example
+deploy/setup.sh
+*.md

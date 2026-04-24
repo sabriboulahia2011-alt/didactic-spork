@@ -1,0 +1,7 @@
+# deploy/Caddyfile
+# Replace YOUR_DOMAIN with your actual domain or Oracle public IP
+# Caddy auto-provisions a free TLS cert if you use a real domain
+
+YOUR_DOMAIN {
+    reverse_proxy localhost:3100
+}

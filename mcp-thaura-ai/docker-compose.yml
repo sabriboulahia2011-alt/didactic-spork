@@ -1,0 +1,11 @@
+services:
+  thaura:
+    build: .
+    ports:
+      - "3100:3100"
+    environment:
+      THAURA_API_KEY: ${THAURA_API_KEY}
+      MCP_SHARED_SECRET: ${MCP_SHARED_SECRET}
+      GO_PORT: ${GO_PORT:-3000}
+      ADAPTER_PORT: ${ADAPTER_PORT:-3100}
+    restart: unless-stopped
